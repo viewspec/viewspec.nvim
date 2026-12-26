@@ -1,10 +1,22 @@
+<img src="https://raw.githubusercontent.com/viewspec/viewspec/main/docs/images/logo.png" alt="" width="72">
+
 # ViewSpec for Neovim
 
 Highlighting, completion, diagnostics, quick fixes, hover, and formatting for `.vl` and `.vsp` files.
 
-Requires Neovim 0.11 or later, a C compiler for the highlighting parsers, and [the `viewspec` command](https://github.com/viewspec/viewspec/blob/main/docs/editor-support.md#the-viewspec-command), which contains the language server.
+Requires Neovim 0.11 or later, Node.js 22 or later, and a C compiler for the highlighting parsers.
 
 ## Install
+
+### 1. The `viewspec` command
+
+It contains the language server. The plugin does not install it, and without it only highlighting works.
+
+```bash
+npm install --global @viewspec/cli
+```
+
+### 2. The plugin
 
 With [lazy.nvim](https://github.com/folke/lazy.nvim), which also builds the parsers:
 
