@@ -80,6 +80,10 @@
           "named": true
         },
         {
+          "type": "step_name",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },

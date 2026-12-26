@@ -957,6 +957,15 @@
           "type": "CHOICE",
           "members": [
             {
+              "type": "ALIAS",
+              "content": {
+                "type": "STRING",
+                "value": "do"
+              },
+              "named": true,
+              "value": "step_name"
+            },
+            {
               "type": "SYMBOL",
               "name": "identifier"
             },
