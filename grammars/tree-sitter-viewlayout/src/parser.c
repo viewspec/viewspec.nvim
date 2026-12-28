@@ -922,9 +922,9 @@ TS_PUBLIC const TSLanguage *tree_sitter_viewlayout(void) {
     .name = "viewlayout",
     .max_reserved_word_set_size = 0,
     .metadata = {
-      .major_version = 234,
-      .minor_version = 12,
-      .patch_version = 2,
+      .major_version = 0,
+      .minor_version = 1,
+      .patch_version = 0,
     },
   };
   return &language;
