@@ -95,6 +95,46 @@
     }
   },
   {
+    "type": "disable",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "condition",
+            "named": true
+          }
+        ]
+      },
+      "text": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "type_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "document",
     "named": true,
     "root": true,
@@ -105,6 +145,10 @@
       "types": [
         {
           "type": "action",
+          "named": true
+        },
+        {
+          "type": "disable",
           "named": true
         },
         {
@@ -137,6 +181,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "event",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "exception",
@@ -589,6 +638,16 @@
     "type": "when",
     "named": true,
     "fields": {
+      "condition": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "condition",
+            "named": true
+          }
+        ]
+      },
       "element": {
         "multiple": false,
         "required": false,
@@ -601,7 +660,7 @@
       },
       "event": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "event",
@@ -611,10 +670,24 @@
       },
       "text": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "type_name",
             "named": true
           }
         ]
@@ -656,16 +729,24 @@
     "named": false
   },
   {
+    "type": "becomes",
+    "named": false
+  },
+  {
+    "type": "closes",
+    "named": false
+  },
+  {
     "type": "condition",
     "named": true
   },
   {
-    "type": "each",
+    "type": "disable",
     "named": false
   },
   {
-    "type": "event",
-    "named": true
+    "type": "each",
+    "named": false
   },
   {
     "type": "exception",
@@ -729,6 +810,10 @@
   },
   {
     "type": "of",
+    "named": false
+  },
+  {
+    "type": "opens",
     "named": false
   },
   {
