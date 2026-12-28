@@ -24,6 +24,25 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim), which also builds the pars
 { 'viewspec/viewspec.nvim', lazy = false }
 ```
 
+With [`vim.pack`](https://neovim.io/doc/user/pack.html), the plugin manager built into Neovim 0.12 and later, add this to `init.lua`. The autocommand builds the parsers after an install and after an update, so it has to come before `vim.pack.add`:
+
+```lua
+vim.api.nvim_create_autocmd('PackChanged', {
+  callback = function(event)
+    local data = event.data
+    if data.spec.name == 'viewspec.nvim' and data.kind ~= 'delete' then
+      local result = vim.system({ vim.v.progpath, '-l', data.path .. '/build.lua' }):wait()
+      if result.code ~= 0 then
+        vim.notify(result.stderr, vim.log.levels.ERROR)
+      end
+    end
+  end,
+})
+vim.pack.add({ 'https://github.com/viewspec/viewspec.nvim' })
+```
+
+`:lua vim.pack.update()` shows what is new, and `:write` applies it. Restart Neovim after an update.
+
 Without a plugin manager, clone the repository where Neovim looks for packages and build the parsers once:
 
 ```bash
@@ -31,7 +50,7 @@ git clone https://github.com/viewspec/viewspec.nvim ~/.local/share/nvim/site/pac
 nvim -l ~/.local/share/nvim/site/pack/viewspec/start/viewspec.nvim/build.lua
 ```
 
-Without the parsers everything works except highlighting. If there are colors but no completion, run `:checkhealth vim.lsp`: it says when the `viewspec` command cannot be found.
+Without the parsers everything works except highlighting, and Neovim says so once, with the command that builds them. After updating a clone, build the parsers again. If there are colors but no completion, run `:checkhealth vim.lsp`: it says when the `viewspec` command cannot be found.
 
 ## Completion
 
