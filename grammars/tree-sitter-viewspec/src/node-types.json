@@ -98,6 +98,16 @@
     "type": "disable",
     "named": true,
     "fields": {
+      "area": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
       "condition": {
         "multiple": false,
         "required": true,
@@ -169,10 +179,6 @@
         },
         {
           "type": "state",
-          "named": true
-        },
-        {
-          "type": "uses",
           "named": true
         },
         {
@@ -604,22 +610,6 @@
     }
   },
   {
-    "type": "uses",
-    "named": true,
-    "fields": {
-      "path": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "string",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "validation",
     "named": true,
     "fields": {},
@@ -638,6 +628,16 @@
     "type": "when",
     "named": true,
     "fields": {
+      "area": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
       "condition": {
         "multiple": false,
         "required": false,
@@ -879,10 +879,6 @@
   {
     "type": "type_name",
     "named": true
-  },
-  {
-    "type": "uses",
-    "named": false
   },
   {
     "type": "validation",

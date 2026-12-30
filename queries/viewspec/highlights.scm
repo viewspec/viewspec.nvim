@@ -1,6 +1,5 @@
 [
   "screen"
-  "uses"
   "form"
   "field"
   "label"
